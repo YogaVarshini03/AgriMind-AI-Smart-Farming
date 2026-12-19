@@ -1,0 +1,26 @@
+# Production MySQL profile (Aiven MySQL / Managed MySQL 8+)
+# Activate with: SPRING_PROFILES_ACTIVE=mysql
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/agrimind_db?sslMode=REQUIRED&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:8}
+      minimum-idle: 2
+      connection-timeout: 20000
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      keepalive-time: 120000
+  jpa:
+    hibernate:
+      # Use 'update' on initial cloud deploy to auto-create tables, then switch to 'validate' if desired
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  h2:
+    console:
+      enabled: false

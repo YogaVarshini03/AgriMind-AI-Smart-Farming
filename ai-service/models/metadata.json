@@ -1,0 +1,12 @@
+{
+  "crop_model": {
+    "test_accuracy": 0.9792,
+    "cv_accuracy": 0.9723,
+    "classes": 22
+  },
+  "leaf_model": {
+    "spectral_validation_accuracy": 0.9,
+    "classes": 7
+  },
+  "note": "Crop model uses ICAR/FAO agronomic distribution priors; leaf model uses spectral CV features unless a PlantVillage TensorFlow CNN is mounted."
+}

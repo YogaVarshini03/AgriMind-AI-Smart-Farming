@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .agri-card {
+    @apply bg-white dark:bg-forest-900/90 border border-emerald-950/[0.06] dark:border-white/[0.08] rounded-3xl shadow-soft transition-all duration-200;
+  }
+
+  .agri-card-hover {
+    @apply agri-card hover:shadow-card hover:-translate-y-0.5;
+  }
+
+  .agri-glass {
+    @apply bg-white/75 dark:bg-forest-900/70 backdrop-blur-xl border border-white/50 dark:border-white/10 shadow-card;
+  }
+
+  .agri-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-emeraldBrand hover:bg-emeraldBrand-dark text-white font-semibold px-5 py-2.5 transition-all duration-200 shadow-sm hover:shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .agri-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-forest hover:bg-forest-700 text-white font-semibold px-5 py-2.5 transition-all duration-200 disabled:opacity-50;
+  }
+
+  .agri-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-forest-50 dark:bg-forest-800/70 hover:bg-forest-100 dark:hover:bg-forest-700 text-forest dark:text-limeBrand font-medium px-4 py-2 transition-all duration-200;
+  }
+
+  .agri-input {
+    @apply w-full rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-forest-950/60 px-4 py-2.5 text-sm text-charcoal dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emeraldBrand/40 focus:border-emeraldBrand transition-all;
+  }
+
+  .agri-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300 mb-1.5;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 163, 106, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 163, 106, 0.5);
+}
+
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0.9; }
+  50% { top: 96%; opacity: 1; }
+  100% { top: 0%; opacity: 0.9; }
+}
+.animate-scan-line {
+  animation: scan-line 2.2s ease-in-out infinite;
+}
