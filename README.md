@@ -74,6 +74,11 @@ npm run dev
 ```
 Open `http://localhost:5173` in your browser.
 
+## Documentation
+
+- [Complete End-to-End Application Workflow](docs/COMPLETE_APPLICATION_WORKFLOW.md) — Architecture, Mermaid diagrams (System, Farmer, Admin, Expert, Data-Flow, ER, Auth/RBAC), all 18 feature workflows, and verified API reference.
+- [Cloud Deployment Guide](DEPLOYMENT.md) — Step-by-step instructions for Aiven MySQL, Render (Docker), and Vercel.
+
 ## Honesty & Safety Notes
 - AI disease screening and crop suitability outputs transparently indicate the active model type (including Demo/Fallback mode when a trained Keras CNN is absent).
 - Market prices and initial seeded dashboard records are clearly labelled as sample/demo data.
